@@ -57,11 +57,15 @@ export default function HomePage() {
   const firstName = user?.nomeCompleto?.split(" ")[0] ?? (role === "responsavel" ? "Responsável" : "Consultor");
 
   useEffect(() => {
+    if (user?.role === "Admin") {
+      router.replace("/admin");
+      return;
+    }
     apiFetch("/api/avaliacoes")
       .then((data) => setAvaliacoes(data))
       .catch(() => {})
       .finally(() => setLoadingMetrics(false));
-  }, []);
+  }, [user]);
 
   const ativas = avaliacoes.filter((a) => a.status !== "Cancelada");
   const total = ativas.length;
